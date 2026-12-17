@@ -1,0 +1,56 @@
+{
+  "name": "sumakto-desktop",
+  "productName": "Sumakto POS",
+  "version": "0.1.0",
+  "description": "Sumakto POS Windows desktop app: opens the till on the main screen and the customer display on the second screen.",
+  "main": "src/main.js",
+  "author": "Sumakto",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main.js && node --check src/screens.js && node --test test/screens.test.js",
+    "dist": "electron-builder --win --publish never",
+    "release": "electron-builder --win --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.sumakto.pos",
+    "productName": "Sumakto POS",
+    "artifactName": "Sumakto-POS-Setup-${version}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Sumakto POS"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "clintgethub",
+        "repo": "sumakto-desktop",
+        "releaseType": "release"
+      }
+    ]
+  }
+}
